@@ -69,3 +69,4 @@ npm run dev
 | Emergency Abort Code | ✅ |
 | Staged Execution Timeline | ✅ |
 | Nominee Voting System | ✅ |
+| Health Check Endpoint | ✅ |
