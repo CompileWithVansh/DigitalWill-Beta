@@ -45,7 +45,9 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
 @router.post("/register", status_code=201)
 def register(req: RegisterRequest, db: Session = Depends(get_db)):
     if len(req.password) > 72:
-        raise HTTPException(status_code=400, detail="Password must be 72 characters or fewer")
+        raise HTTPException(status_code=400, detail="Password too long, max 72 characters")
+    if len(req.password) < 6:
+        raise HTTPException(status_code=400, detail="Password must be at least 6 characters")
     if db.query(User).filter(User.email == req.email).first():
         raise HTTPException(status_code=400, detail="Email already registered")
     user = User(
