@@ -1,0 +1,243 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --bg:        #0b1120;
+  --bg2:       #0f1729;
+  --bg3:       #131f35;
+  --surface:   #162035;
+  --surface2:  #1c2a42;
+  --border:    rgba(45, 212, 191, 0.12);
+  --border2:   rgba(45, 212, 191, 0.22);
+  --teal:      #2dd4bf;
+  --teal-dim:  #14b8a6;
+  --teal-glow: rgba(45, 212, 191, 0.15);
+  --text:      #e2e8f0;
+  --text-muted:#64748b;
+  --text-dim:  #334155;
+  --red:       #f87171;
+  --green:     #4ade80;
+  --yellow:    #fbbf24;
+}
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: rgba(45,212,191,0.2); color: #e2e8f0; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(45,212,191,0.2); border-radius: 4px; }
+}
+
+/* ── Teal gradient text ─────────────────────────────────────── */
+.teal-text {
+  background: linear-gradient(135deg, #2dd4bf, #67e8f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Cards ──────────────────────────────────────────────────── */
+.s-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.s-card-hover {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.s-card-hover:hover {
+  border-color: var(--border2);
+  box-shadow: 0 0 0 1px rgba(45,212,191,0.08), 0 4px 24px rgba(45,212,191,0.06);
+}
+
+/* ── Inputs ─────────────────────────────────────────────────── */
+.s-input {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid rgba(45,212,191,0.15);
+  border-radius: 8px;
+  padding: 11px 14px;
+  color: var(--text);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.s-input::placeholder { color: var(--text-dim); }
+.s-input:focus {
+  border-color: rgba(45,212,191,0.5);
+  box-shadow: 0 0 0 3px rgba(45,212,191,0.08);
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn-teal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--teal-dim);
+  color: #0b1120;
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 11px 22px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+.btn-teal:hover {
+  background: var(--teal);
+  box-shadow: 0 0 16px rgba(45,212,191,0.3);
+  transform: translateY(-1px);
+}
+.btn-teal:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 11px 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(45,212,191,0.15);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: rgba(45,212,191,0.35); color: var(--teal); }
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(248,113,113,0.1);
+  color: var(--red);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 11px 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(248,113,113,0.2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-danger:hover { background: rgba(248,113,113,0.18); }
+.btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ── Badge / chip ───────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(45,212,191,0.08);
+  border: 1px solid rgba(45,212,191,0.2);
+  color: var(--teal);
+}
+
+/* ── Divider ────────────────────────────────────────────────── */
+.s-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────── */
+.sidebar {
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all 0.15s;
+  text-decoration: none;
+}
+.nav-item:hover { background: rgba(45,212,191,0.06); color: var(--text); }
+.nav-item.active {
+  background: rgba(45,212,191,0.1);
+  color: var(--teal);
+  font-weight: 600;
+}
+
+/* ── Status dot ─────────────────────────────────────────────── */
+@keyframes ping-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(45,212,191,0.5); }
+  50%       { box-shadow: 0 0 0 5px rgba(45,212,191,0); }
+}
+.ping-dot { animation: ping-dot 2s ease-in-out infinite; }
+
+/* ── Scan line (decorative) ─────────────────────────────────── */
+@keyframes scan {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(400%); opacity: 0; }
+}
+.scan-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  animation: scan 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Teal glow ring ─────────────────────────────────────────── */
+.teal-ring {
+  box-shadow: 0 0 0 1px rgba(45,212,191,0.3), 0 0 20px rgba(45,212,191,0.1);
+}
+
+/* ── Label ──────────────────────────────────────────────────── */
+.s-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+/* ── Chip selector (clickable) ──────────────────────────────── */
+.chip-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid rgba(45,212,191,0.15);
+  color: var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.chip-btn:hover { border-color: rgba(45,212,191,0.35); color: var(--text); }
+.chip-btn.active {
+  background: rgba(45,212,191,0.12);
+  border-color: rgba(45,212,191,0.4);
+  color: var(--teal);
+}
