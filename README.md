@@ -1,8 +1,10 @@
 # DigitalWill — Secure Your Digital Legacy
 
+--------------under build-----------------
+
 > India's first unified digital legacy platform. Built by Bhumi Agarwal, Rohan Keshri, Vansh Gupta, Shraddha Agarwal & Palaksh Rastogi — Invertis University, Bareilly.
 
----
+
 
 ## Project Structure
 
@@ -50,26 +52,6 @@ npm run dev
 # App runs at http://localhost:3000
 ```
 
----
-
-## Adding API Keys (Later)
-
-Edit `digitalWill/backend/.env`:
-
-```env
-SENDGRID_API_KEY=SG.your_real_key
-SENDGRID_FROM_EMAIL=your@verified-email.com
-
-TWILIO_ACCOUNT_SID=ACyour_sid
-TWILIO_AUTH_TOKEN=your_token
-TWILIO_PHONE_NUMBER=+1xxxxxxxxxx
-
-OPENAI_API_KEY=sk-your_key
-```
-
-All services work in **mock/log mode** until real keys are added — the app runs fully without them.
-
----
 
 ## Features
 
