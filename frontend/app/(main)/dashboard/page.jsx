@@ -1,34 +1,34 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
-import { getWillStatus, getAssets, getVaultItems, getContacts, respondToPing } from "@/lib/api";
-import { Archive, Lock, Users, Clock, CheckCircle, AlertTriangle, Zap, Shield } from "lucide-react";
+import { getWillStatus, getAssets, getVaultItems, getContacts, getRules, respondToPing, getDashboardStats } from "@/lib/api";
+import { Archive, Lock, Users, Clock, CheckCircle, AlertTriangle, Zap, Shield, Activity, TrendingUp, FileText, Sliders } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
 
 const STATUS = {
-  idle:      { label: "Active & Secure",            color: "var(--green)",  bg: "rgba(74,222,128,0.06)",  border: "rgba(74,222,128,0.18)" },
-  ping_sent: { label: "Ping Sent — Please Respond", color: "var(--yellow)", bg: "rgba(251,191,36,0.06)",  border: "rgba(251,191,36,0.18)" },
-  alert_sent:{ label: "Alert Sent to Contacts",     color: "#fb923c",       bg: "rgba(251,146,60,0.06)",  border: "rgba(251,146,60,0.18)" },
-  voting:    { label: "Nominee Voting in Progress", color: "#fb923c",       bg: "rgba(251,146,60,0.06)",  border: "rgba(251,146,60,0.18)" },
-  executing: { label: "Will Executing",             color: "var(--red)",    bg: "rgba(248,113,113,0.06)", border: "rgba(248,113,113,0.18)" },
-  aborted:   { label: "Execution Aborted",          color: "var(--text-muted)", bg: "rgba(100,116,139,0.06)", border: "rgba(100,116,139,0.18)" },
-  completed: { label: "Will Executed",              color: "var(--teal)",   bg: "var(--teal-glow)",       border: "var(--border2)" },
+  idle:       { label: "Active & Secure",            color: "var(--green)",  bg: "rgba(74,222,128,0.06)",  border: "rgba(74,222,128,0.18)" },
+  ping_sent:  { label: "Ping Sent — Please Respond", color: "var(--yellow)", bg: "rgba(251,191,36,0.06)",  border: "rgba(251,191,36,0.18)" },
+  alert_sent: { label: "Alert Sent to Contacts",     color: "#fb923c",       bg: "rgba(251,146,60,0.06)",  border: "rgba(251,146,60,0.18)" },
+  voting:     { label: "Nominee Voting in Progress", color: "#fb923c",       bg: "rgba(251,146,60,0.06)",  border: "rgba(251,146,60,0.18)" },
+  executing:  { label: "Will Executing",             color: "var(--red)",    bg: "rgba(248,113,113,0.06)", border: "rgba(248,113,113,0.18)" },
+  aborted:    { label: "Execution Aborted",          color: "var(--text-muted)", bg: "rgba(100,116,139,0.06)", border: "rgba(100,116,139,0.18)" },
+  completed:  { label: "Will Executed",              color: "var(--teal)",   bg: "var(--teal-glow)",       border: "var(--border2)" },
 };
 
 export default function DashboardPage() {
   const { user } = useAuth();
   const [willData, setWillData] = useState(null);
-  const [counts, setCounts] = useState({ assets: 0, vault: 0, contacts: 0 });
+  const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const load = () => {
-    Promise.all([getWillStatus(), getAssets(), getVaultItems(), getContacts()])
-      .then(([w, a, v, c]) => {
+    Promise.all([getWillStatus(), getDashboardStats()])
+      .then(([w, s]) => {
         setWillData(w.data);
-        setCounts({ assets: a.data.length, vault: v.data.length, contacts: c.data.length });
+        setStats(s.data);
       })
-      .catch(() => toast.error("Failed to load"))
+      .catch(() => toast.error("Failed to load dashboard"))
       .finally(() => setLoading(false));
   };
 
@@ -47,16 +47,17 @@ export default function DashboardPage() {
   );
 
   const st = STATUS[willData?.will_status] || STATUS.idle;
+  const securityScore = stats?.security_score || 0;
 
   return (
-    <div style={{ padding: 32, maxWidth: 960 }}>
+    <div style={{ padding: 32, maxWidth: 1000 }}>
       {/* Header */}
       <div style={{ marginBottom: 28 }}>
         <span className="badge" style={{ marginBottom: 10 }}>Dashboard</span>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 800, color: "var(--text)", letterSpacing: "-0.02em" }}>
           Welcome back, {user?.full_name?.split(" ")[0]}
         </h1>
-        <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", marginTop: 4 }}>Your digital legacy is protected.</p>
+        <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", marginTop: 4 }}>Your digital legacy is protected and monitored.</p>
       </div>
 
       {/* Status banner */}
@@ -77,23 +78,68 @@ export default function DashboardPage() {
         )}
       </div>
 
-      {/* Stats */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14, marginBottom: 20 }}>
-        {[
-          { icon: Archive, label: "Digital Assets",    val: counts.assets,   href: "/assets",   color: "#60a5fa" },
-          { icon: Lock,    label: "Vault Items",        val: counts.vault,    href: "/vault",    color: "var(--teal)" },
-          { icon: Users,   label: "Trusted Contacts",  val: counts.contacts, href: "/contacts", color: "var(--green)" },
-          { icon: Clock,   label: "Days to Next Ping", val: willData?.days_until_next_ping ?? "—", href: "/settings", color: "var(--yellow)" },
-        ].map((s, i) => {
-          const Icon = s.icon;
-          return (
-            <Link key={i} href={s.href} className="s-card-hover" style={{ padding: 20, display: "block", textDecoration: "none" }}>
-              <Icon size={16} color={s.color} style={{ marginBottom: 12 }} />
-              <div style={{ fontSize: "1.8rem", fontWeight: 900, color: "var(--text)", lineHeight: 1, marginBottom: 6 }}>{s.val}</div>
-              <div style={{ fontSize: "0.7rem", color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{s.label}</div>
-            </Link>
-          );
-        })}
+      {/* Security Score + Stats */}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 3fr", gap: 14, marginBottom: 20 }}>
+        {/* Security Score */}
+        <div className="s-card" style={{ padding: 20, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ position: "relative", width: 90, height: 90, marginBottom: 12 }}>
+            <svg width="90" height="90" viewBox="0 0 90 90">
+              <circle cx="45" cy="45" r="38" fill="none" stroke="rgba(45,212,191,0.1)" strokeWidth="6" />
+              <circle cx="45" cy="45" r="38" fill="none" stroke="var(--teal)" strokeWidth="6"
+                strokeDasharray={`${(securityScore / 100) * 239} 239`}
+                strokeLinecap="round" transform="rotate(-90 45 45)"
+                style={{ transition: "stroke-dasharray 0.8s ease" }} />
+            </svg>
+            <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <span style={{ fontSize: "1.4rem", fontWeight: 900, color: "var(--teal)" }}>{securityScore}</span>
+            </div>
+          </div>
+          <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.06em", textAlign: "center" }}>Security Score</p>
+          <p style={{ fontSize: "0.72rem", color: securityScore >= 80 ? "var(--green)" : securityScore >= 50 ? "var(--yellow)" : "var(--red)", fontWeight: 600, marginTop: 4 }}>
+            {securityScore >= 80 ? "Excellent" : securityScore >= 50 ? "Good" : "Needs Setup"}
+          </p>
+        </div>
+
+        {/* Stats Grid */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
+          {[
+            { icon: Archive, label: "Digital Assets",    val: stats?.assets ?? 0,   href: "/assets",   color: "#60a5fa" },
+            { icon: Lock,    label: "Vault Items",       val: stats?.vault_items ?? 0,    href: "/vault",    color: "var(--teal)" },
+            { icon: Users,   label: "Trusted Contacts",  val: stats?.contacts ?? 0, href: "/contacts", color: "var(--green)" },
+            { icon: Clock,   label: "Days to Next Ping", val: stats?.days_until_next_ping ?? "—", href: "/settings", color: "var(--yellow)" },
+          ].map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <Link key={i} href={s.href} className="s-card-hover" style={{ padding: 18, display: "block", textDecoration: "none" }}>
+                <Icon size={16} color={s.color} style={{ marginBottom: 10 }} />
+                <div style={{ fontSize: "1.6rem", fontWeight: 900, color: "var(--text)", lineHeight: 1, marginBottom: 5 }}>{s.val}</div>
+                <div style={{ fontSize: "0.68rem", color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{s.label}</div>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Rules count + Consented contacts */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 14, marginBottom: 20 }}>
+        <Link href="/rules" className="s-card-hover" style={{ padding: "16px 20px", display: "flex", alignItems: "center", gap: 14, textDecoration: "none" }}>
+          <div style={{ width: 36, height: 36, borderRadius: 9, background: "rgba(45,212,191,0.08)", border: "1px solid rgba(45,212,191,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Sliders size={16} color="var(--teal)" />
+          </div>
+          <div>
+            <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 2 }}>Active Rules</p>
+            <p style={{ fontWeight: 700, color: "var(--text)", fontSize: "1.1rem" }}>{stats?.rules ?? 0} rules configured</p>
+          </div>
+        </Link>
+        <div className="s-card" style={{ padding: "16px 20px", display: "flex", alignItems: "center", gap: 14 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 9, background: "rgba(74,222,128,0.08)", border: "1px solid rgba(74,222,128,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <CheckCircle size={16} color="var(--green)" />
+          </div>
+          <div>
+            <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 2 }}>Consented Contacts</p>
+            <p style={{ fontWeight: 700, color: "var(--text)", fontSize: "1.1rem" }}>{stats?.consented_contacts ?? 0} / {stats?.contacts ?? 0} confirmed</p>
+          </div>
+        </div>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 14 }}>
@@ -124,7 +170,7 @@ export default function DashboardPage() {
           )}
         </div>
 
-        {/* Timeline */}
+        {/* Execution Timeline */}
         <div className="s-card" style={{ padding: 22 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
             <AlertTriangle size={14} color="var(--teal)" />
@@ -141,6 +187,31 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
+
+      {/* Recent Activity */}
+      {stats?.recent_activity?.length > 0 && (
+        <div className="s-card" style={{ padding: 22, marginBottom: 14 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
+            <Activity size={14} color="var(--teal)" />
+            <span style={{ fontWeight: 700, fontSize: "0.88rem", color: "var(--text)" }}>Recent Activity</span>
+          </div>
+          <div className="s-divider" style={{ margin: "0 0 14px" }} />
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            {stats.recent_activity.map((a, i) => (
+              <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "0.82rem" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--teal)" }} />
+                  <span style={{ color: "var(--text)", fontWeight: 500, textTransform: "capitalize" }}>{a.action.replace(/_/g, " ")}</span>
+                  {a.details && <span style={{ color: "var(--text-dim)" }}>— {a.details}</span>}
+                </div>
+                <span style={{ color: "var(--text-dim)", fontSize: "0.75rem" }}>
+                  {a.timestamp ? new Date(a.timestamp).toLocaleDateString() : ""}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Quick actions */}
       <div className="s-card" style={{ padding: 22 }}>

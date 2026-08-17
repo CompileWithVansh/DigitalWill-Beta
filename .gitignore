@@ -1,3 +1,7 @@
+# ════════════════════════════════════════════════════════════════
+#  DigitalWill — Git Ignore
+# ════════════════════════════════════════════════════════════════
+
 # Python
 __pycache__/
 *.pyc
@@ -6,18 +10,38 @@ __pycache__/
 .env
 *.db
 *.sqlite3
+.venv/
+venv/
+env/
+*.egg-info/
 
 # Node
 node_modules/
 .next/
+out/
 .env.local
 .env*.local
 npm-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+build/
+.vercel/
 
 # OS
 .DS_Store
 Thumbs.db
+desktop.ini
+*.swp
+*.swo
 
 # IDE
 .vscode/
 .idea/
+*.code-workspace
+
+# Secrets (never commit)
+*.pem
+*.key
+.env.production

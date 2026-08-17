@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
-import { Shield, LayoutDashboard, Archive, Lock, Sliders, Users, FileText, Settings, LogOut } from "lucide-react";
+import { Shield, LayoutDashboard, Archive, Lock, Sliders, Users, FileText, Settings, LogOut, Clock, Brain } from "lucide-react";
 
 const NAV = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
@@ -12,6 +12,8 @@ const NAV = [
   { href: "/rules",     icon: Sliders,          label: "Rule Builder" },
   { href: "/contacts",  icon: Users,            label: "Trusted Contacts" },
   { href: "/ai-writer", icon: FileText,         label: "AI Letter Writer" },
+  { href: "/memories",  icon: Brain,            label: "Memory Vault" },
+  { href: "/time-capsule", icon: Clock,         label: "Time Capsule" },
   { href: "/settings",  icon: Settings,         label: "Settings" },
 ];
 

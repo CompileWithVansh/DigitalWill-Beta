@@ -150,3 +150,17 @@ class PingLog(Base):
     responded_at = Column(DateTime(timezone=True), nullable=True)
 
     user = db_relationship("User", back_populates="ping_logs")
+
+
+class ActivityLog(Base):
+    """Tracks user activity for anomaly detection and audit trail."""
+    __tablename__ = "activity_logs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    action = Column(String, nullable=False)  # login, asset_created, rule_updated, vault_accessed, etc.
+    details = Column(Text, nullable=True)
+    ip_address = Column(String, nullable=True)
+    timestamp = Column(DateTime(timezone=True), server_default=func.now())
+
+    user = db_relationship("User")

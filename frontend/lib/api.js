@@ -41,6 +41,10 @@ export const emergencyAbort = (code) => api.post(`/auth/abort?abort_code=${code}
 export const getWillStatus = () => api.get("/will/status");
 export const updateWillSettings = (freq) => api.put(`/will/settings?ping_frequency=${freq}`);
 
+// Dashboard
+export const getDashboardStats = () => api.get("/dashboard/stats");
+export const getActivityLog = (limit = 20) => api.get(`/activity/?limit=${limit}`);
+
 // Assets
 export const getAssets = () => api.get("/assets/");
 export const createAsset = (data) => api.post("/assets/", data);
@@ -67,3 +71,18 @@ export const removeContact = (id) => api.delete(`/contacts/${id}`);
 
 // AI
 export const generateLetter = (data) => api.post("/ai/generate-letter", data);
+
+// Time Capsule
+export const getTimeCapsules = () => api.get("/timecapsule/");
+export const createTimeCapsule = (data) => api.post("/timecapsule/", data);
+export const openTimeCapsule = (id) => api.get(`/timecapsule/${id}`);
+export const deleteTimeCapsule = (id) => api.delete(`/timecapsule/${id}`);
+
+// Personal Memories / Notes
+export const getMemories = (category) => api.get(`/memories/${category ? `?category=${category}` : ""}`);
+export const createMemory = (data) => api.post("/memories/", data);
+export const getMemory = (id) => api.get(`/memories/${id}`);
+export const updateMemory = (id, data) => api.put(`/memories/${id}`, data);
+export const deleteMemory = (id) => api.delete(`/memories/${id}`);
+export const searchMemories = (query) => api.get(`/memories/search/${encodeURIComponent(query)}`);
+export const aiRecall = (question) => api.post(`/memories/ai-recall?question=${encodeURIComponent(question)}`);

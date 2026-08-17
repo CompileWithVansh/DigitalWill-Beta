@@ -1,209 +1,177 @@
-A Project Report On
-
-DigitalWill
-Securing Your Digital Legacy
-
-Submitted in partial fulfillment of the requirements
-for the degree of Bachelor of Technology
-in Computer Science & Engineering
 
 
-Under the Guidance of
+DIGITALWILL 
+
+PROJECT SYNOPSIS
+OF MINOR PROJECT
+
+Submitted in partial fulfillment of the requirements for the award of the degree of
+Bachelor of Technology in Computer Science & Engineering
+
+SUBMITTED BY
+ROHAN KES HRI
+ROLL NO. 2310303250
+Vansh Gupta
+ROLL NO. __________
+Bhumi Agrawal
+ROLL NO. __________
+
+
+
+
+
+17 August 2026
+
+SUBMITTED TO
+
+DEPARTMENT OF COMPUTER SCIENCE & ENGINEERING
 
 INVERTIS UNIVERSITY
-Bareilly, Uttar Pradesh 
-
-Submitted By:
-Bhumi Agarwal
-Rohan Keshri
-Vansh Gupta
-Shraddha Agarwal
-Palaksh Rastogi
-
-
+Bareilly-Lucknow National Highway NH-24, Bareilly 243123
+INDEX
+S. No.	Particulars	Page No.
+1	Introduction	1
+2	Feasibility Study	2
+3	Methodology / Planning of Work	3
+4	Facilities Required for Proposed Work	4
+5	Bibliography	5
 
  
-ACKNOWLEDGEMENT  
+NOTATIONS / NOMENCLATURE
+Abbreviation / Term	Description
+AI	Artificial Intelligence
+API	Application Programming Interface
+AES	Advanced Encryption Standard
+JWT	JSON Web Token
+TLS	Transport Layer Security
+NLP	Natural Language Processing
+ML	Machine Learning
+REST	Representational State Transfer
+SQL	Structured Query Language
+UI	User Interface
+DB	Database
+MFA	Multi-Factor Authentication
+OTP	One-Time Password
+FastAPI	Python-based web framework for building APIs
+Dead Man's Switch	Mechanism that performs predefined actions after prolonged inactivity and verification
+Digital Vault	Secure storage for sensitive digital information
+Trusted Contact	Person selected by the user to participate in the verification process
+Digital Legacy	A person's digital accounts, information, assets, and online presence managed after death or prolonged inactivity
 
-We would like to express our deepest gratitude to all those who supported us in the conceptualization and development of this project synopsis. We are sincerely thankful to our esteemed institution INVERTIS UNIVERSITY for providing us the platform and opportunity to explore innovative ideas in the domain of computer science.
-
-We extend our heartfelt thanks to our faculty guide for their continuous encouragement, constructive feedback, and invaluable mentorship. Their academic insights have been instrumental in shaping the idea of DigitalWill into a well-structured, research-oriented project proposal.
-
-We are also grateful to our parents, friends, and peers for their moral support throughout this journey. Their belief in our vision gave us the confidence to pursue an unexplored and socially meaningful problem.
-
-
-
-
-
-
-
-
-
-
-
-
-
-Bhumi Agarwal
-Rohan Keshri
-Vansh Gupta
-Shraddha Agarwal
-Palaksh Rastogi
  
-PROJECT SPECIFICATION
-
 1. Introduction
-1.1 Background
-In the digital era of 2026, every individual maintains an extensive online presence — social media profiles, cloud storage, digital wallets, email accounts, subscription services, and cryptocurrency holdings. Unlike physical assets, which are governed by well-established legal frameworks for inheritance, digital assets exist in a legal and technical vacuum with no automatic succession mechanism.
-
-When a person passes away, their digital life does not end automatically. Platforms like Instagram, Google, and Paytm continue to exist in limbo — inaccessible to family members yet consuming server resources. There is currently no unified, user-friendly system that allows individuals to plan, manage, and execute their digital legacy in a structured and secure manner — especially in the Indian context.
-1.2 Purpose
-DigitalWill is a proposed web application that enables individuals to define and automate the management of their digital assets after inactivity or death.
-1.3 Need of the Study
-The need for DigitalWill arises from three critical gaps in the current digital ecosystem:
-•	No unified digital legacy solution exists in India
-•	Platform-specific tools are limited and unknown
-•	Growing digital economy lacks succession mechanisms
-•	Families face emotional and financial loss
-1.4 Scope of the Project Idea
-This synopsis presents the conceptual design and proposed architecture of DigitalWill — a platform targeting individual users across India who wish to safeguard their digital legacy. The project idea covers the full lifecycle of digital estate management: from rule creation and vault storage to smart activity monitoring, trusted contact verification, and automated will execution.
- 
-2. Problem Identification and Problem Formulation
-2.1 Core Problem
-
-When a person passes away, their digital presence continues to exist, but remains inaccessible to their family. This results in the loss of valuable financial assets, personal data, and memories, creating a significant and growing problem in India's rapidly expanding digital ecosystem.
+The rapid growth of the digital world has made digital accounts and online information an important part of everyday life. People now use email, social media, cloud storage, digital payment platforms, online subscriptions, and other digital services to store personal, financial, and professional information. As a result, a person may leave behind a significant amount of digital information that can become difficult for family members to access or manage after their death or prolonged absence.
+Unlike physical assets, digital assets are usually managed separately by different service providers. Each platform has its own policies and procedures, and there is no single system through which a user can plan what should happen to all of their digital assets. This can lead to the loss of important documents, personal memories, financial information, and other valuable digital content. The DigitalWill project is proposed to address this gap by providing a centralized platform for planning and managing a user's digital legacy.
+DigitalWill is a web-based application that allows users to create digital legacy instructions according to their personal preferences. A user can maintain information about their digital assets, store selected sensitive information in a secure digital vault, create rules for different assets, and add trusted contacts. The system is designed around the concept of a Dead Man's Switch, where the user's activity is periodically checked. If the user becomes inactive for an extended period, the system begins a verification process instead of immediately executing the stored instructions.
+The verification process is an important part of the proposed system. If the user does not respond to the initial activity check, notifications can be sent through multiple channels such as email, SMS, and WhatsApp. Trusted contacts can then be asked to confirm the user's situation. A safety period is included before execution so that the process can be stopped if the inactivity is temporary or the trigger occurs by mistake.
+Security is another major focus of the project because the system may handle sensitive information. The proposed architecture uses AES-256 encryption for protecting stored vault data and TLS 1.3 for secure communication. A zero-knowledge approach is also proposed for the digital vault so that sensitive user content is protected from unauthorized access, including access by platform administrators.
+The proposed technology stack consists of React.js and Tailwind CSS for the frontend, Python with FastAPI for backend development, and PostgreSQL for database management. APScheduler is proposed for scheduled activity checks and automated tasks. Email, SMS, and WhatsApp notifications can be handled using services such as SMTP/SendGrid and Twilio/MSG91. Authentication is proposed using JWT tokens and bcrypt.
+The project also proposes the use of Artificial Intelligence and Machine Learning for additional functionality. An Isolation Forest model can be used to identify unusual inactivity patterns from user activity data. An AI-based letter-writing feature is proposed to help users create personalized farewell messages, while NLP-based sentiment analysis can be used as an additional safety-related feature for stored messages.
+Some important technical concepts used in the project include Digital Legacy, Dead Man's Switch, Trusted Contact Verification, Digital Vault, AES-256 Encryption, Zero-Knowledge Architecture, Anomaly Detection, and Staged Execution. Together, these concepts form the technical foundation of DigitalWill.
+Overall, DigitalWill aims to provide a secure and organized way for individuals to plan the management of their digital information. The project combines web development, database management, cybersecurity, automation, and artificial intelligence to address the growing need for digital legacy management.
 
 
-Real-World Scenario
-A 25-year-old resident of Agra dies in a road accident. He had ₹15,000 in his Paytm wallet, 4,000 irreplaceable family photos on Google Photos, heartfelt unsent letters saved in his Notes app, and three years of memories on Instagram. His family knows he has passed away — but Instagram, Google, and Paytm do not. The family contacts each platform individually, submits death certificates, waits months — and still gets rejected. The Paytm balance expires. Google deletes the account after two years of inactivity. The letters are never read. This is not an isolated incident — it happens to millions of families every year.
-
-2.2 Related Problems
-•	Digital wallets (Paytm, PhonePe) and cryptocurrency holdings have no legal nominee system — balances are permanently lost.
-•	Social media accounts of deceased users become 'digital ghosts' — Facebook alone has an estimated 30 million inactive dead profiles still publicly visible and vulnerable to hacking.
-•	Families are forced to individually approach each platform with legal documentation, a process that is slow, costly, and often unsuccessful.
-•	Subscription services continue charging linked family cards even after account holder's death.
-•	Private messages, journals, voice notes — the most personal digital content — are permanently inaccessible to the family.
 
 
-2.3 Existing Solutions and Their Limitations
-
-Platform / Solution	What They Offer	Limitation
-Google Inactive Account Manager	Designate a contact after inactivity	Hidden deep in settings; very few users know it exists
-Apple Legacy Contact	One trusted contact can request account access	Added only in 2021; only one contact; Apple may still deny
-Facebook Memorialization	Freezes account as a memorial page	Family gets no data, no photos, no messages
-Bank Nominee System	Legal successor for bank account	Only covers bank money — not digital wallets or crypto
-No Indian Unified Platform	—	No single solution covers all digital assets for Indian users
-
-2.4 Problem Statement
-There exists no unified, accessible, and secure system that allows ordinary Indian citizens to plan and automate the management of their digital assets after death — resulting in financial loss, emotional distress, and permanent data loss for millions of families every year.
-
-3. Objective of Study
-3.1 Broad Objective
-To design and propose a comprehensive, secure, and user-friendly web application that enables individuals to create, manage, and automate their digital legacy — ensuring that their digital assets are transferred, preserved, or deleted according to their personal wishes after they are no longer active.
-3.2 Specific Objectives
-1.	To identify the specific gaps in existing digital estate management tools and establish the need for a unified Indian solution.
-2.	To design a Dead Man's Switch mechanism that intelligently monitors user activity through adaptive, non-intrusive pings and triggers the will only after multi-layer human verification.
-3.	To propose a rule-based system that allows users to define plain-English instructions for each of their digital assets — email, social media, wallets, photos, and credentials.
-4.	To design a secure, AES-256 encrypted digital vault for storing sensitive information such as farewell messages, passwords, and private documents.
-5.	To incorporate an Artificial Intelligence layer — including anomaly detection for unusual inactivity and an AI-powered letter writer — to enhance the intelligence and emotional depth of the platform.
-6.	To design a Trusted Contact Verification system ensuring that no action executes without explicit human confirmation, eliminating the risk of false triggers.
-7.	To evaluate the feasibility of the proposed system as a real-world startup product addressing an underserved market of 600 million+ Indian digital users.
-4. Hypothesis
-The following assumptions form the foundation of the DigitalWill project concept:
-
-•	A significant percentage of digitally active Indian users are unaware of any mechanism to manage their digital assets after death, and would adopt a simple, trustworthy platform if made available.
-•	A multi-layer verification system — combining adaptive inactivity pings across three channels (Email, SMS, WhatsApp) with trusted contact confirmation and a minimum 120-day wait period — can reduce the probability of false triggering to near zero.
-•	Users will prefer a flexible, user-controlled ping frequency (3 months, 6 months, or annually) over a fixed monthly reminder system, making the platform less intrusive and more sustainable for long-term use.
-•	An AI-powered letter writer that generates personalized farewell messages from user-provided bullet points will significantly improve user engagement and emotional value of the platform.
-•	A slow, staged execution pipeline (letters first, account deletion last) combined with an emergency abort code will provide sufficient safety for users who experience temporary inactivity due to illness, travel, or device failure.
-•	The proposed system is technically feasible using existing open-source and affordable technology stacks (Python, React.js, PostgreSQL, AES-256, Twilio, OpenAI API) without requiring specialized hardware or large infrastructure investment.
- 
-5. Scope of Study
-5.1 What This Project Covers
-•	Individual digital asset planning for Indian users across all age groups.
-•	Management of social media accounts, email accounts, cloud storage, digital wallets, and cryptocurrency credentials.
-•	Secure storage of farewell letters, passwords, and private documents in an encrypted vault.
-•	Intelligent, adaptive inactivity monitoring with user-defined ping frequency.
-•	Multi-channel notification delivery via Email, SMS, and WhatsApp.
-•	AI-assisted features: anomaly detection for unusual inactivity, personalized letter writing, and smart rule suggestions.
-•	Human-verified execution through a Trusted Contact voting system.
-5.2 Target Users
-User Group	Why They Need DigitalWill
-Young professionals (22-40)	Have active social media, digital wallets, and cloud storage with no succession plan
-Senior citizens (60+)	More likely to want to leave organized digital messages and credentials to family
-Freelancers & content creators	Have monetized accounts, PayPal/UPI earnings, and subscriber communities to manage
-Crypto investors	Hold assets with no physical paper trail — private keys must be securely passed on
-General Indian households	Families affected by sudden death with no access to deceased member's digital accounts
 
 
-6. Proposed Solution and System Architecture
-6.1 How DigitalWill Works
-DigitalWill operates on the principle of a Dead Man's Switch — a well-established security concept used in military and safety-critical systems. The system continuously monitors whether the user is active. If the user becomes inactive for an extended, verified period, the system executes the user's pre-defined digital will.
-
-Step	Action	Detail
-1	User Registration & Setup	User creates account, sets rules in plain English, uploads vault content
-2	Adaptive Ping System	App sends 'Are you okay?' ping every 3/6/12 months (user's choice)
-3	Multi-Channel Alerts	If no response: Email → SMS → WhatsApp across different devices
-4	Trusted Contact Notification	Family/friends asked to confirm. One 'NO' pauses execution for 60 days
-5	120-Day Safety Window	Minimum 4 months must pass with zero response across all channels
-6	Emergency Abort	User can abort at any time via emergency code from any device
-7	Staged Execution	Letters sent Day 1, passwords Day 7, data archived Day 30, accounts deleted Day 60
-
-7. Data Collection
-7.1 Primary Data Sources (Proposed)
-•	User-provided data: Digital asset inventory, vault content, farewell messages, trusted contact details, and rule configurations entered directly by the user.
-•	Behavioral data: User login timestamps, ping response history, and access patterns — used by the AI anomaly detection module.
-•	Trusted contact responses: Confirmation or denial votes from designated family members or friends upon receiving inactivity alerts.
-7.2 Secondary Data Sources
-•	Published statistics on India's digital economy (IAMAI, RBI Digital Payment Reports, Statista) to establish the scale of the problem.
-•	Academic research on digital estate management, dead man's switch mechanisms, and AES-256 encryption standards.
-•	Case studies of platform-specific tools: Google Inactive Account Manager (2013), Apple Legacy Contact (2021), Facebook Memorialization — to benchmark limitations.
-•	Legal documentation on Indian succession laws (Indian Succession Act, 1925) to identify the absence of digital asset coverage.
-7.3 Data Privacy and Security Approach
-All user data in the proposed system will be encrypted using AES-256 at rest and TLS 1.3 in transit. The vault will be designed on a zero-knowledge architecture — meaning even the platform administrators cannot read the stored content. Trusted contact data and user rules will be stored in isolated, access-controlled database schemas.
-8. Research Tools Applied
-8.1 Proposed Technology Stack
-Layer	Technology	Purpose
-Frontend	React.js + Tailwind CSS	Interactive dashboard, rule builder UI, responsive design
-Backend	Python 3 + FastAPI	REST APIs, business logic, scheduler, will execution engine
-Database	PostgreSQL	User data, rules, vault metadata, ping logs, contact records
-Encryption	AES-256 (Python cryptography library)	End-to-end encryption of all vault content and credentials
-Authentication	JWT Tokens + bcrypt	Secure user authentication and session management
-Scheduler	APScheduler (Python)	Automated ping scheduling, adaptive frequency management
-Email Delivery	SMTP / SendGrid API	Sending ping alerts and farewell letters via email
-SMS & WhatsApp	Twilio API / MSG91	Multi-channel notification delivery and WhatsApp messages
-AI - Anomaly Detection	Scikit-learn (Isolation Forest)	Detecting unusual inactivity patterns in user behavior
-AI - Letter Writer	OpenAI GPT API / Claude API	Generating personalized farewell letters from user bullet points
-AI - Sentiment Analysis	HuggingFace Transformers	Analyzing emotional tone of vault messages as a safety check
-
-8.2 Security Techniques
-•	AES-256 Encryption: Industry-standard symmetric encryption for all vault data.
-•	Shamir's Secret Sharing (proposed enhancement): Splits the vault decryption key into N parts distributed among trusted contacts — requires M-of-N parts to unlock, preventing single-point compromise.
-•	TLS 1.3: All API communications encrypted in transit.
-•	Zero-Knowledge Architecture: Platform cannot read user vault content even in case of internal breach.
-8.3 Statistical and Analytical Techniques
-•	Isolation Forest Algorithm: Unsupervised ML technique for anomaly detection in user activity logs.
-•	Logistic Regression: For predicting inactivity risk score based on historical ping response patterns.
-•	Natural Language Processing (NLP): For AI letter generation and sentiment analysis of vault content.
-
-9. Future Enhancements
-The following enhancements are proposed for post-MVP development phases:
-•	Blockchain Death Certificate Verification: Integrating with government APIs or blockchain networks to verify official death certificates — providing a tamper-proof, legally recognized trigger alongside the inactivity-based system.
-•	Direct Platform API Integration: Automated account deletion or data export via official APIs of platforms that support it (Google Takeout, Facebook Data Download).
-•	Shamir's Secret Sharing: Advanced cryptographic technique to split vault keys among multiple trusted contacts, requiring a majority vote to unlock — enhancing both security and family trust.
-•	Mobile Application: iOS and Android apps for easier ping response, vault management, and rule editing on the go.
-•	Legal Document Integration: Partnership with digital legal services to create legally binding digital wills that supplement the platform's automated execution.
-•	Multi-Language Support: Hindi and regional language interfaces to reach non-English-speaking Indian users — significantly expanding the addressable market.
-•	AI Writing Style Learning: The AI letter writer learns from the user's existing writing samples (emails, social posts) to produce letters that authentically sound like the user.
 
 
-10. Conclusion
-
-DigitalWill addresses one of the most overlooked yet universally relevant problems of the digital age — what happens to our online life after we are gone. As India's digital economy grows exponentially, the gap between digital asset accumulation and digital estate planning widens every year.
-
-The proposed system combines robust security (AES-256 encryption, multi-layer human verification), intelligent automation (Dead Man's Switch, adaptive ping scheduling), and cutting-edge AI (anomaly detection, personalized letter writing) to deliver a solution that is not only technically sophisticated but deeply human in its purpose.
-
-Unlike existing platform-specific tools that are hidden, limited, and unknown to the public, DigitalWill is designed to be the first unified, accessible, and India-specific digital legacy platform — giving every individual complete control over their digital life, even after they are no longer here.
 
 
-"600 million Indians have a digital life. Almost none have a plan for it. DigitalWill changes that."
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2. Feasibility Study
+The feasibility study is an important initial step in software engineering that determines whether a proposed project can be developed successfully. The feasibility of the DigitalWill project is evaluated from technical, operational, economic, and practical perspectives.
+Technical Feasibility
+DigitalWill is technically feasible because it can be developed using commonly available technologies. The frontend can use React.js and Tailwind CSS, while Python with FastAPI can handle backend services and business logic. PostgreSQL can manage data, and APScheduler can handle scheduled inactivity checks. Security can be implemented using AES-256 encryption, TLS 1.3, JWT authentication, and bcrypt.
+Operational Feasibility
+The project is operationally feasible because users can define instructions for their digital assets and select trusted contacts. The workflow includes periodic activity checks, multi-channel notifications, trusted contact verification, and a safety period before any action is performed. This reduces accidental execution and makes the system practical for users.
+Economic Feasibility
+The project can be developed with relatively low initial infrastructure costs because it mainly uses open-source technologies and commonly available cloud services. The proposed stack includes Python, React.js, PostgreSQL, and existing communication and AI APIs. A working prototype can therefore be developed without specialized hardware or large infrastructure investment.
+Need and Significance
+The need for DigitalWill comes from the increasing amount of digital information maintained by individuals and the lack of a unified system for managing it after death or prolonged inactivity. Existing solutions are generally limited to individual platforms and do not provide a single solution for different digital assets.
+The project is significant because it gives users greater control over their digital legacy and reduces the risk of permanent loss of important digital information. It also combines cybersecurity, automation, and AI-based features in one platform.
+Conclusion
+Based on the technical, operational, and economic considerations, DigitalWill is feasible as a software prototype and academic project. Advanced features such as legal integration and direct platform API integration can be considered for future development.
+
+
+
+
+3. Methodology / Planning of Work
+The DigitalWill project will be developed through a systematic software development process. The following steps will be followed to achieve the objectives of the project:
+1.	Requirement Analysis: Identify the functional and security requirements, including user registration, digital asset management, secure vault, rules, trusted contacts, inactivity monitoring, and notifications.
+2.	System Design: Design the system architecture, database structure, user interface, and workflow. The database will manage users, assets, rules, trusted contacts, activity records, and vault metadata.
+3.	Frontend Development: Develop the user interface using React.js and Tailwind CSS, including the dashboard, asset management, rule configuration, secure vault, and trusted contact modules.
+4.	Backend Development: Develop REST APIs using Python and FastAPI to manage authentication, business logic, user activity, asset rules, notifications, and system operations. PostgreSQL will be used as the database.
+5.	Security Implementation: Implement AES-256 encryption, secure authentication, access control, and protected communication to safeguard sensitive user information.
+6.	Inactivity Monitoring: Implement the Dead Man's Switch using a scheduler. If the user does not respond, the system will send notifications and involve trusted contacts before executing any predefined instructions.
+7.	AI Integration: Implement proposed AI features such as anomaly detection for unusual inactivity and personalized farewell-letter generation.
+8.	Testing and Deployment: Test individual modules and the complete workflow for functionality, security, and reliability. After successful testing, the system will be deployed and documented.
+Development Flow:
+Requirement Analysis → System Design → Development → Security → Monitoring → AI Integration → Testing → Deployment
+
+
+
+
+
+
+
+
+4. Facilities Required for Proposed Work
+The following hardware and software facilities will be required for the development and testing of the DigitalWill project.
+Hardware Requirements
+•	Computer/Laptop with a modern processor.
+•	Minimum 8 GB RAM.
+•	Minimum 256 GB storage.
+•	Stable Internet connection for development, APIs, cloud services, and testing.
+Software Requirements
+•	Operating System: Windows/Linux/macOS
+•	Frontend: React.js, Tailwind CSS
+•	Backend: Python 3, FastAPI
+•	Database: PostgreSQL
+•	Authentication: JWT, bcrypt
+•	Scheduler: APScheduler
+•	Security: Python Cryptography library, AES-256
+•	Communication: SMTP/SendGrid, Twilio/MSG91
+•	AI/ML: Scikit-learn, OpenAI/Claude API, HuggingFace Transformers
+•	Development Tools: Visual Studio Code, Git, GitHub, and a modern web browser.
+These facilities are sufficient for developing, testing, and deploying the proposed DigitalWill prototype.
+
+
+
+
+
+
+
+
+
+
+5. Bibliography
+1.	React.js Documentation – Reference material for developing the frontend and interactive user interface of the DigitalWill application.
+2.	FastAPI Documentation – Reference for developing REST APIs and backend services using Python.
+3.	PostgreSQL Documentation – Reference for database design, data storage, queries, and database management.
+4.	Python Cryptography Documentation – Reference for implementing encryption and protecting sensitive digital vault data.
+5.	Scikit-learn Documentation – Reference for implementing machine learning techniques such as Isolation Forest for anomaly detection.
+6.	Hugging Face Transformers Documentation – Reference for natural language processing and sentiment analysis.
+7.	OWASP Web Security Resources – Reference for understanding secure web application development and common security practices.
+8.	Indian Succession Act, 1925 – Reference for understanding the legal background related to succession and inheritance in India.
+9.	Google Inactive Account Manager Documentation – Reference for studying existing digital legacy management features and their limitations.
+10.	Apple Legacy Contact Documentation – Reference for understanding existing digital legacy features provided by major technology platforms.
+11.	Facebook Memorialization Resources – Reference for studying existing approaches to managing accounts after a user's death.
+These resources were referred to for understanding the project domain, existing solutions, software technologies, security practices, and digital legacy management concepts.
 

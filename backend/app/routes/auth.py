@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Request
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, EmailStr
@@ -19,31 +19,21 @@ class RegisterRequest(BaseModel):
     phone: Optional[str] = None
 
 
-class UserResponse(BaseModel):
-    id: int
-    email: str
-    full_name: str
-    phone: Optional[str]
-    ping_frequency: str
-    will_status: str
-    last_active: Optional[str]
-
-    class Config:
-        from_attributes = True
-
-
 def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)) -> User:
     payload = decode_token(token)
     if not payload:
         raise HTTPException(status_code=401, detail="Invalid token")
-    user = db.query(User).filter(User.id == payload.get("sub")).first()
+    user_id = payload.get("sub")
+    if user_id is None:
+        raise HTTPException(status_code=401, detail="Invalid token")
+    user = db.query(User).filter(User.id == int(user_id)).first()
     if not user:
         raise HTTPException(status_code=401, detail="User not found")
     return user
 
 
 @router.post("/register", status_code=201)
-def register(req: RegisterRequest, db: Session = Depends(get_db)):
+def register(req: RegisterRequest, request: Request = None, db: Session = Depends(get_db)):
     if len(req.password) > 72:
         raise HTTPException(status_code=400, detail="Password too long, max 72 characters")
     if len(req.password) < 6:
@@ -60,6 +50,11 @@ def register(req: RegisterRequest, db: Session = Depends(get_db)):
     db.add(user)
     db.commit()
     db.refresh(user)
+
+    # Log activity
+    from app.routes.activity import log_activity
+    log_activity(db, user.id, "account_created", "New account registered")
+
     token = create_access_token({"sub": user.id})
     return {"access_token": token, "token_type": "bearer", "user": {
         "id": user.id, "email": user.email, "full_name": user.full_name
@@ -71,13 +66,31 @@ def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get
     user = db.query(User).filter(User.email == form.username).first()
     if not user or not verify_password(form.password, user.hashed_password):
         raise HTTPException(status_code=401, detail="Invalid credentials")
+
+    # Update last active
+    from datetime import datetime
+    user.last_active = datetime.utcnow()
+    db.commit()
+
+    # Log activity
+    from app.routes.activity import log_activity
+    log_activity(db, user.id, "login", "User logged in")
+
     token = create_access_token({"sub": user.id})
     return {"access_token": token, "token_type": "bearer"}
 
 
-@router.get("/me", response_model=UserResponse)
+@router.get("/me")
 def me(current_user: User = Depends(get_current_user)):
-    return current_user
+    return {
+        "id": current_user.id,
+        "email": current_user.email,
+        "full_name": current_user.full_name,
+        "phone": current_user.phone,
+        "ping_frequency": current_user.ping_frequency.value if hasattr(current_user.ping_frequency, 'value') else str(current_user.ping_frequency) if current_user.ping_frequency else None,
+        "will_status": current_user.will_status.value if hasattr(current_user.will_status, 'value') else str(current_user.will_status) if current_user.will_status else None,
+        "last_active": current_user.last_active.isoformat() if current_user.last_active else None,
+    }
 
 
 @router.post("/ping/respond")

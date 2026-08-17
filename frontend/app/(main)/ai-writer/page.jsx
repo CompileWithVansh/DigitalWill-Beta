@@ -1,15 +1,17 @@
 "use client";
 import { useState } from "react";
-import { generateLetter } from "@/lib/api";
+import { generateLetter, createVaultItem } from "@/lib/api";
 import { toast } from "sonner";
-import { FileText, Plus, Trash2, Sparkles, Copy, Check } from "lucide-react";
+import { FileText, Plus, Trash2, Sparkles, Copy, Check, Save, Edit3, Eye } from "lucide-react";
 
 export default function AIWriterPage() {
   const [recipientName, setRecipientName] = useState("");
   const [bullets, setBullets] = useState([""]);
   const [letter, setLetter] = useState("");
   const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [editing, setEditing] = useState(false);
 
   const addBullet = () => setBullets([...bullets, ""]);
   const removeBullet = (i) => setBullets(bullets.filter((_, idx) => idx !== i));
@@ -23,6 +25,7 @@ export default function AIWriterPage() {
     try {
       const res = await generateLetter({ recipient_name: recipientName, bullet_points: validBullets });
       setLetter(res.data.letter);
+      setEditing(false);
       toast.success("Letter generated!");
     } catch { toast.error("Failed to generate letter"); }
     finally { setLoading(false); }
@@ -32,6 +35,25 @@ export default function AIWriterPage() {
     navigator.clipboard.writeText(letter);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleSaveToVault = async () => {
+    if (!letter.trim()) return toast.error("No letter to save");
+    setSaving(true);
+    try {
+      const title = `Farewell Letter to ${recipientName || "Loved One"}`;
+      await createVaultItem({
+        title,
+        item_type: "farewell_letter",
+        content: letter,
+        delivery_day: 1,
+      });
+      toast.success("Letter saved to your encrypted vault!");
+    } catch {
+      toast.error("Failed to save to vault");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -53,7 +75,8 @@ export default function AIWriterPage() {
             <input
               value={recipientName}
               onChange={e => setRecipientName(e.target.value)}
-              className="w-full   rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-purple-600"
+              className="w-full rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-purple-600"
+              style={{ background: "var(--bg2)", border: "1px solid rgba(45,212,191,0.15)" }}
               placeholder="Mom, Dad, Priya..."
             />
           </div>
@@ -61,7 +84,7 @@ export default function AIWriterPage() {
           <div className="mb-5">
             <div className="flex items-center justify-between mb-2">
               <label className="text-xs text-muted-foreground uppercase tracking-wider">Personal Notes</label>
-              <button onClick={addBullet} className=" hover:text-purple-300 text-xs flex items-center gap-1">
+              <button onClick={addBullet} className="hover:text-purple-300 text-xs flex items-center gap-1" style={{ color: "var(--teal)" }}>
                 <Plus className="w-3 h-3" /> Add point
               </button>
             </div>
@@ -71,7 +94,8 @@ export default function AIWriterPage() {
                   <input
                     value={b}
                     onChange={e => updateBullet(i, e.target.value)}
-                    className="flex-1   rounded-lg px-4 py-2.5 text-white placeholder-gray-600 focus:outline-none focus:border-purple-600 text-sm"
+                    className="flex-1 rounded-lg px-4 py-2.5 text-white placeholder-gray-600 focus:outline-none focus:border-purple-600 text-sm"
+                    style={{ background: "var(--bg2)", border: "1px solid rgba(45,212,191,0.15)" }}
                     placeholder={`e.g. Thank you for always believing in me`}
                   />
                   {bullets.length > 1 && (
@@ -87,7 +111,8 @@ export default function AIWriterPage() {
           <button
             onClick={handleGenerate}
             disabled={loading}
-            className="w-full bg-purple-600 hover: disabled:opacity-50 text-white font-bold py-3 rounded-lg transition-colors flex items-center justify-center gap-2"
+            className="btn-teal w-full"
+            style={{ padding: "13px 22px" }}
           >
             {loading ? (
               <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Generating...</>
@@ -97,40 +122,89 @@ export default function AIWriterPage() {
           </button>
 
           <p className="text-xs text-muted-foreground mt-3 text-center">
-            {process.env.NEXT_PUBLIC_API_URL ? "Powered by GPT-4o-mini" : "Template mode — add OpenAI key for AI generation"}
+            Powered by GPT-4o-mini · You can edit the letter after generation
           </p>
         </div>
 
         {/* Output Panel */}
         <div className="s-card p-6">
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center justify-between mb-4">
             <h2 className="font-bold text-white flex items-center gap-2">
               <FileText className="w-4 h-4" style={{color:"var(--teal)"}} /> Generated Letter
             </h2>
             {letter && (
-              <button onClick={handleCopy} className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-white transition-colors">
-                {copied ? <Check className="w-3 h-3 text-green-400" /> : <Copy className="w-3 h-3" />}
-                {copied ? "Copied!" : "Copy"}
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setEditing(!editing)}
+                  className="flex items-center gap-1.5 text-xs transition-colors"
+                  style={{ color: editing ? "var(--teal)" : "var(--text-muted)" }}
+                >
+                  {editing ? <Eye className="w-3 h-3" /> : <Edit3 className="w-3 h-3" />}
+                  {editing ? "Preview" : "Edit"}
+                </button>
+                <button onClick={handleCopy} className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-white transition-colors">
+                  {copied ? <Check className="w-3 h-3 text-green-400" /> : <Copy className="w-3 h-3" />}
+                  {copied ? "Copied!" : "Copy"}
+                </button>
+              </div>
             )}
           </div>
 
           {letter ? (
-            <div className=" rounded-xl p-5">
-              <pre className="text-gray-300 text-sm whitespace-pre-wrap font-sans leading-relaxed">{letter}</pre>
-            </div>
+            <>
+              {editing ? (
+                <textarea
+                  value={letter}
+                  onChange={e => setLetter(e.target.value)}
+                  className="w-full rounded-xl p-5 text-sm leading-relaxed resize-none"
+                  style={{
+                    background: "var(--bg2)",
+                    border: "1px solid rgba(45,212,191,0.25)",
+                    color: "var(--text)",
+                    minHeight: 300,
+                    fontFamily: "inherit",
+                    outline: "none",
+                  }}
+                />
+              ) : (
+                <div className="rounded-xl p-5" style={{ background: "var(--bg2)", border: "1px solid var(--border)" }}>
+                  <pre className="text-sm whitespace-pre-wrap font-sans leading-relaxed" style={{ color: "var(--text)" }}>{letter}</pre>
+                </div>
+              )}
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 mt-5">
+                <button
+                  onClick={handleSaveToVault}
+                  disabled={saving}
+                  className="btn-teal flex-1"
+                  style={{ padding: "12px 20px" }}
+                >
+                  {saving ? (
+                    <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Saving...</>
+                  ) : (
+                    <><Save className="w-4 h-4" /> Save to Encrypted Vault</>
+                  )}
+                </button>
+                <button
+                  onClick={handleCopy}
+                  className="btn-ghost"
+                  style={{ padding: "12px 20px" }}
+                >
+                  <Copy className="w-4 h-4" /> Copy
+                </button>
+              </div>
+
+              <p className="text-xs mt-3 text-center" style={{ color: "var(--text-dim)" }}>
+                {editing ? "Editing mode — make changes to your letter above" : "Click 'Edit' to modify the letter before saving"}
+              </p>
+            </>
           ) : (
             <div className="h-64 flex flex-col items-center justify-center text-center">
-              <FileText className="w-12 h-12 text-gray-700 mb-3" />
-              <p className="text-muted-foreground text-sm">Your letter will appear here.</p>
-              <p className="text-gray-700 text-xs mt-1">Fill in the inputs and click Generate.</p>
+              <FileText className="w-12 h-12 mb-3" style={{ color: "var(--text-dim)" }} />
+              <p className="text-sm" style={{ color: "var(--text-muted)" }}>Your letter will appear here.</p>
+              <p className="text-xs mt-1" style={{ color: "var(--text-dim)" }}>Fill in the inputs and click Generate.</p>
             </div>
-          )}
-
-          {letter && (
-            <p className="text-xs text-muted-foreground mt-4 text-center">
-              You can save this letter to your vault after reviewing it.
-            </p>
           )}
         </div>
       </div>
