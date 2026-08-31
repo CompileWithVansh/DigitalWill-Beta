@@ -79,3 +79,56 @@ def update_will_settings(
     current_user.next_ping_at = datetime.utcnow() + timedelta(days=days)
     db.commit()
     return {"message": "Settings updated.", "next_ping_at": str(current_user.next_ping_at)}
+
+
+# ─── Execution flow ──────────────────────────────────────────────
+@router.post("/start-voting")
+def start_voting_route(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """Begin the trusted-contact voting phase and notify contacts."""
+    from app.services.execution import start_voting
+    return start_voting(db, current_user)
+
+
+@router.get("/votes")
+def get_votes(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """Current vote tally for this user's execution cycle."""
+    from app.services.execution import tally_votes
+    return {"will_status": current_user.will_status, "tally": tally_votes(db, current_user)}
+
+
+@router.post("/execute")
+def execute_route(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """
+    Run execution if the vote outcome allows it (>=1 confirm, 0 deny).
+    Delivers every stored letter/message to its linked recipient.
+    """
+    from app.services.execution import execute_will
+    return execute_will(db, current_user, force=False)
+
+
+@router.post("/demo/trigger")
+def demo_trigger(
+    step: str = "full",
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """
+    DEMO CONTROL — compresses the 90/120-day timeline into one call so the
+    whole chain can be shown live. This is NOT production behavior; it lets a
+    presenter simulate 'the switch has triggered' on demand.
+
+    step:
+      "voting"  -> notify contacts to vote (same as real escalation)
+      "execute" -> force delivery regardless of votes (pure delivery demo)
+      "full"    -> start voting, then force execution immediately
+    """
+    from app.services.execution import start_voting, execute_will
+
+    if step == "voting":
+        return start_voting(db, current_user)
+    if step == "execute":
+        return execute_will(db, current_user, force=True)
+    # full
+    voting = start_voting(db, current_user)
+    execution = execute_will(db, current_user, force=True)
+    return {"demo": True, "voting": voting, "execution": execution}
