@@ -74,7 +74,7 @@ export default function TimeCapsulePage() {
       <div className="s-card" style={{ padding: "14px 18px", marginBottom: 20, background: "rgba(45,212,191,0.04)", borderColor: "rgba(45,212,191,0.2)", display: "flex", alignItems: "center", gap: 12 }}>
         <Gift size={16} color="var(--teal)" />
         <p style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-          Time capsules are encrypted and sealed until the open date. Once the date arrives, you can unlock and read your past self's message.
+          Time capsules are encrypted and sealed until the open date. When the date arrives we automatically email the message to your registered address — so you don't have to remember it — and you can also unlock and read it here.
         </p>
       </div>
 
@@ -96,10 +96,13 @@ export default function TimeCapsulePage() {
                   placeholder="Dear future me, I hope you've achieved..." />
               </div>
               <div>
-                <label className="s-label">Open Date (when can you read this?)</label>
+                <label className="s-label">Open Date (when should this reach you?)</label>
                 <input type="date" required min={minDate} value={form.open_date}
                   onChange={e => setForm({...form, open_date: e.target.value})}
                   className="s-input" />
+                <p style={{ fontSize: "0.72rem", color: "var(--text-dim)", marginTop: 6 }}>
+                  On this date, the message is automatically emailed to your registered address.
+                </p>
               </div>
               <div style={{ display: "flex", gap: 12, marginTop: 8 }}>
                 <button type="submit" disabled={loading} className="btn-teal" style={{ flex: 1, padding: 12 }}>
