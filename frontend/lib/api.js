@@ -71,6 +71,8 @@ export const removeContact = (id) => api.delete(`/contacts/${id}`);
 
 // AI
 export const generateLetter = (data) => api.post("/ai/generate-letter", data);
+// Save a generated letter as an encrypted vault item linked to a recipient contact
+export const saveLetter = (data) => api.post("/ai/save-letter", data);
 
 // Time Capsule
 export const getTimeCapsules = () => api.get("/timecapsule/");
