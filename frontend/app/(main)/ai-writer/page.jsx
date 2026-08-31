@@ -1,8 +1,8 @@
 "use client";
-import { useState } from "react";
-import { generateLetter, createVaultItem } from "@/lib/api";
+import { useState, useEffect } from "react";
+import { generateLetter, createVaultItem, saveLetter, getContacts } from "@/lib/api";
 import { toast } from "sonner";
-import { FileText, Plus, Trash2, Sparkles, Copy, Check, Save, Edit3, Eye } from "lucide-react";
+import { FileText, Plus, Trash2, Sparkles, Copy, Check, Save, Edit3, Eye, Send } from "lucide-react";
 
 export default function AIWriterPage() {
   const [recipientName, setRecipientName] = useState("");
@@ -10,8 +10,17 @@ export default function AIWriterPage() {
   const [letter, setLetter] = useState("");
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [linking, setLinking] = useState(false);
   const [copied, setCopied] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [contacts, setContacts] = useState([]);
+  const [recipientContactId, setRecipientContactId] = useState("");
+
+  useEffect(() => {
+    getContacts()
+      .then(r => setContacts(r.data || []))
+      .catch(() => {});
+  }, []);
 
   const addBullet = () => setBullets([...bullets, ""]);
   const removeBullet = (i) => setBullets(bullets.filter((_, idx) => idx !== i));
@@ -53,6 +62,26 @@ export default function AIWriterPage() {
       toast.error("Failed to save to vault");
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleSaveAndLink = async () => {
+    if (!letter.trim()) return toast.error("No letter to save");
+    if (!recipientContactId) return toast.error("Choose a recipient contact so the letter can be delivered");
+    setLinking(true);
+    try {
+      const title = `Farewell Letter to ${recipientName || "Loved One"}`;
+      await saveLetter({
+        title,
+        content: letter,
+        recipient_contact_id: Number(recipientContactId),
+        delivery_day: 1,
+      });
+      toast.success("Letter saved and linked — it will be delivered to your contact on execution.");
+    } catch (err) {
+      toast.error(err.response?.data?.detail || "Failed to save and link letter");
+    } finally {
+      setLinking(false);
     }
   };
 
@@ -172,19 +201,53 @@ export default function AIWriterPage() {
                 </div>
               )}
 
+              {/* Recipient picker — links the letter to a contact for delivery */}
+              <div className="mt-5">
+                <label htmlFor="recipient-contact" className="text-xs text-muted-foreground uppercase tracking-wider mb-1.5 block">
+                  Deliver to (trusted contact)
+                </label>
+                <select
+                  id="recipient-contact"
+                  value={recipientContactId}
+                  onChange={e => setRecipientContactId(e.target.value)}
+                  className="w-full rounded-lg px-4 py-3 text-white focus:outline-none text-sm"
+                  style={{ background: "var(--bg2)", border: "1px solid rgba(45,212,191,0.15)" }}
+                >
+                  <option value="">— Select a contact —</option>
+                  {contacts.map(c => (
+                    <option key={c.id} value={c.id}>
+                      {c.name} ({c.email}){c.consent_given ? "" : " — consent pending"}
+                    </option>
+                  ))}
+                </select>
+                {contacts.length === 0 && (
+                  <p className="text-xs mt-1.5" style={{ color: "var(--text-dim)" }}>
+                    No contacts yet. Add a trusted contact first, then link this letter to them.
+                  </p>
+                )}
+              </div>
+
               {/* Action Buttons */}
-              <div className="flex gap-3 mt-5">
+              <div className="flex gap-3 mt-4">
                 <button
-                  onClick={handleSaveToVault}
-                  disabled={saving}
+                  onClick={handleSaveAndLink}
+                  disabled={linking}
                   className="btn-teal flex-1"
                   style={{ padding: "12px 20px" }}
                 >
-                  {saving ? (
+                  {linking ? (
                     <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Saving...</>
                   ) : (
-                    <><Save className="w-4 h-4" /> Save to Encrypted Vault</>
+                    <><Send className="w-4 h-4" /> Save &amp; Link to Recipient</>
                   )}
+                </button>
+                <button
+                  onClick={handleSaveToVault}
+                  disabled={saving}
+                  className="btn-ghost"
+                  style={{ padding: "12px 20px" }}
+                >
+                  {saving ? "Saving..." : <><Save className="w-4 h-4" /> Vault only</>}
                 </button>
                 <button
                   onClick={handleCopy}
@@ -196,7 +259,9 @@ export default function AIWriterPage() {
               </div>
 
               <p className="text-xs mt-3 text-center" style={{ color: "var(--text-dim)" }}>
-                {editing ? "Editing mode — make changes to your letter above" : "Click 'Edit' to modify the letter before saving"}
+                {recipientContactId
+                  ? "This letter will be encrypted and delivered to the selected contact when the will executes."
+                  : "Link a recipient to enable delivery, or save to the vault without a recipient."}
               </p>
             </>
           ) : (
