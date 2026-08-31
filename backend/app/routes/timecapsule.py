@@ -29,6 +29,10 @@ class TimeCapsule(Base):
     open_date = Column(DateTime(timezone=True), nullable=False)
     is_opened = Column(Boolean, default=False)
     opened_at = Column(DateTime(timezone=True), nullable=True)
+    # Auto-email on open date: set once the reminder email has been sent so
+    # the scheduler never double-sends.
+    is_delivered = Column(Boolean, default=False)
+    delivered_at = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 

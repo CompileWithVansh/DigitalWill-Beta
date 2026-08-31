@@ -18,8 +18,32 @@ def start_scheduler(app=None):
         id="ping_check",
         replace_existing=True,
     )
+    # Time-capsule auto-delivery: check hourly for capsules whose open date
+    # has arrived and email them to their owners.
+    scheduler.add_job(
+        deliver_capsules_job,
+        trigger=IntervalTrigger(hours=1),
+        id="capsule_delivery",
+        replace_existing=True,
+    )
     scheduler.start()
     logger.info("Scheduler started.")
+
+
+def deliver_capsules_job():
+    """Scheduled wrapper around capsule delivery with its own DB session."""
+    from app.core.database import SessionLocal
+    from app.services.capsule_delivery import deliver_due_capsules
+
+    db = SessionLocal()
+    try:
+        result = deliver_due_capsules(db)
+        if result["delivered"]:
+            logger.info("Capsule delivery: sent %s", result["delivered"])
+    except Exception as e:
+        logger.error("Capsule delivery job error: %s", e)
+    finally:
+        db.close()
 
 
 def stop_scheduler():
