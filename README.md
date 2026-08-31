@@ -49,7 +49,9 @@ Plan, protect, and pass on your digital life — accounts, assets, memories, and
 | ⏰ Dead Man's Switch | Adaptive pings (3/6/12 months) with multi-channel delivery |
 | 👥 Nominee Voting System | Trusted contacts must confirm before execution proceeds |
 | 📋 Rule Builder | Define actions per asset: delete, transfer, memorialize, archive |
-| ✍️ AI Letter Writer | GPT-4 powered farewell letter generation from personal notes |
+| ✍️ AI Letter Writer | GPT-4 powered farewell letters, linked to a recipient contact for delivery |
+| ⏳ Time Capsule | Sealed, encrypted messages to your future self — auto-emailed on the open date |
+| 🧠 Memory Vault | Encrypted personal notes and memories with AI recall |
 | 🚨 Emergency Abort | Cancel execution instantly with personal abort code |
 | 📊 Security Score | Real-time scoring of legacy preparedness |
 | 📜 Activity Audit Trail | Full activity logging for security monitoring |
